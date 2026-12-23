@@ -16,8 +16,6 @@
       overflow: hidden;
       user-select: none;
     }
-
-    /* Khung rạp chiếu phim 16:9 */
     #cinema-frame {
       width: 100%;
       max-width: 960px;
@@ -32,8 +30,6 @@
       flex-direction: column;
       justify-content: space-between;
     }
-
-    /* Dải đen điện ảnh trên & dưới */
     .letterbox {
       height: 44px;
       background: #0a0a0d;
@@ -44,7 +40,6 @@
       padding: 0 24px;
       color: #a0a0b0;
       font-size: 13px;
-      letter-spacing: 0.5px;
     }
     .badge-ep {
       background: #e11d48;
@@ -54,40 +49,26 @@
       font-weight: bold;
       font-size: 12px;
     }
-
-    /* Sân khấu & Bối cảnh */
     #stage {
       flex: 1;
       position: relative;
       transition: background 1s ease;
       overflow: hidden;
     }
-    .bg-school {
-      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 65%, #cbd5e1 65%, #94a3b8 100%);
-    }
-    .bg-street {
-      background: linear-gradient(180deg, #fed7aa 0%, #ffedd5 62%, #d6d3d1 62%, #a8a29e 100%);
-    }
-    .bg-chat {
-      background: linear-gradient(180deg, #fbcfe8 0%, #fce7f3 65%, #f5d0fe 65%, #e879f9 100%);
-    }
-
-    /* Nhãn địa điểm */
+    .bg-school { background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 65%, #cbd5e1 65%, #94a3b8 100%); }
+    .bg-street { background: linear-gradient(180deg, #fed7aa 0%, #ffedd5 62%, #d6d3d1 62%, #a8a29e 100%); }
+    .bg-chat { background: linear-gradient(180deg, #fbcfe8 0%, #fce7f3 65%, #f5d0fe 65%, #e879f9 100%); }
     #location-tag {
       position: absolute;
       top: 16px;
       left: 20px;
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(15, 23, 42, 0.78);
       color: #f8fafc;
       padding: 6px 14px;
       border-radius: 20px;
       font-size: 13px;
-      backdrop-filter: blur(4px);
       z-index: 15;
-      border: 1px solid rgba(255,255,255,0.15);
     }
-
-    /* Khu vực đứng của nhân vật */
     #actors-layer {
       position: absolute;
       bottom: 135px;
@@ -101,8 +82,6 @@
       padding: 0 30px;
       z-index: 10;
     }
-
-    /* Khung từng nhân vật & Chuyển động đều */
     .actor-box {
       width: 200px;
       height: 290px;
@@ -115,22 +94,13 @@
       opacity: 0;
       transform: translateY(30px) scale(0.9);
     }
-    .actor-box.visible {
-      opacity: 1;
-      transform: translateY(0) scale(0.95);
-    }
-    /* Nhân vật đang nói sẽ sáng và nhích lên */
+    .actor-box.visible { opacity: 1; transform: translateY(0) scale(0.95); }
     .actor-box.speaking {
       transform: translateY(-8px) scale(1.05);
       filter: drop-shadow(0 8px 16px rgba(0,0,0,0.25));
       z-index: 12;
     }
-    .actor-box.dimmed {
-      filter: brightness(0.75);
-      transform: translateY(0) scale(0.92);
-    }
-
-    /* Nhịp thở đều đặn cho toàn bộ nhân vật */
+    .actor-box.dimmed { filter: brightness(0.75); transform: translateY(0) scale(0.92); }
     @keyframes idleBreathe {
       0%, 100% { transform: translateY(0px) scaleY(1); }
       50% { transform: translateY(-4px) scaleY(1.015); }
@@ -141,18 +111,11 @@
       animation: idleBreathe 2.8s ease-in-out infinite;
       transform-origin: bottom center;
     }
-
-    /* Chớp mắt tự nhiên */
     @keyframes blinkEyes {
       0%, 92%, 100% { transform: scaleY(1); }
       95% { transform: scaleY(0.1); }
     }
-    .eyes-group {
-      transform-origin: center 150px;
-      animation: blinkEyes 4.2s infinite;
-    }
-
-    /* Hộp thoại điện ảnh */
+    .eyes-group { transform-origin: center 150px; animation: blinkEyes 4.2s infinite; }
     #dialogue-container {
       position: absolute;
       bottom: 14px;
@@ -167,42 +130,15 @@
       color: #f8fafc;
       z-index: 18;
       cursor: pointer;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-    #speaker-name {
-      font-size: 16px;
-      font-weight: bold;
-      color: #38bdf8;
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    #dialogue-text {
-      font-size: 16.5px;
-      line-height: 1.5;
-      color: #e2e8f0;
-      flex: 1;
-    }
-    .next-hint {
-      align-self: flex-end;
-      font-size: 12px;
-      color: #94a3b8;
-      animation: pulseHint 1.2s infinite;
-    }
-    @keyframes pulseHint {
-      0%, 100% { opacity: 0.4; }
-      50% { opacity: 1; }
-    }
-
-    /* Nút điều khiển tự động chạy */
-    .controls {
-      display: flex;
-      gap: 10px;
-    }
+    #speaker-name { font-size: 16px; font-weight: bold; color: #38bdf8; margin-bottom: 6px; }
+    #dialogue-text { font-size: 16.5px; line-height: 1.5; color: #e2e8f0; flex: 1; }
+    .next-hint { align-self: flex-end; font-size: 12px; color: #94a3b8; animation: pulseHint 1.2s infinite; }
+    @keyframes pulseHint { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+    .controls { display: flex; gap: 10px; }
     button {
       background: #334155;
       color: white;
@@ -211,15 +147,11 @@
       border-radius: 8px;
       cursor: pointer;
       font-size: 12px;
-      transition: background 0.2s;
     }
     button:hover { background: #475569; }
     button.active { background: #e11d48; }
-
-    /* Hiệu ứng tim bay lúc tỏ tình */
     .heart-particle {
       position: absolute;
-      color: #fb7185;
       font-size: 24px;
       pointer-events: none;
       z-index: 16;
@@ -229,8 +161,6 @@
       0% { transform: translateY(0) scale(0.6); opacity: 1; }
       100% { transform: translateY(-320px) scale(1.4) rotate(15deg); opacity: 0; }
     }
-
-    /* Màn hình mở đầu */
     #intro-screen {
       position: absolute;
       inset: 0;
@@ -244,31 +174,20 @@
       color: white;
       padding: 20px;
     }
-    #intro-screen h1 {
-      font-size: 32px;
-      color: #fda4af;
-      margin-bottom: 10px;
-    }
-    #intro-screen p {
-      color: #cbd5e1;
-      max-width: 500px;
-      margin-bottom: 24px;
-      line-height: 1.5;
-    }
+    #intro-screen h1 { font-size: 30px; color: #fda4af; margin-bottom: 10px; }
+    #intro-screen p { color: #cbd5e1; max-width: 500px; margin-bottom: 24px; line-height: 1.5; }
     #start-btn {
       background: #e11d48;
       font-size: 16px;
       padding: 12px 28px;
       border-radius: 30px;
       font-weight: bold;
-      box-shadow: 0 0 20px rgba(225, 29, 72, 0.5);
     }
   </style>
 </head>
 <body>
 
 <div id="cinema-frame">
-  <!-- Dải đen trên -->
   <div class="letterbox">
     <div><span class="badge-ep">HỒI 14</span> &nbsp; <strong>NHẬT KÝ AE CÂY KHẾ</strong> — 23/12/2026</div>
     <div class="controls">
@@ -277,19 +196,15 @@
     </div>
   </div>
 
-  <!-- Màn hình Intro -->
   <div id="intro-screen">
     <h1>HỒI 14: LỜI TỎ TÌNH BÊN NHÀ ĐỨC DŨNG</h1>
     <p>Ngày 23/12/2026 — Khi pha "tập kích" sân trường bất thành vì 6–7 cặp mắt hóng hớt, và màn đổi xe định mệnh mở đường cho câu nói khiến cả hội vỡ òa...</p>
     <button id="start-btn" onclick="startMovie()">🎬 BẮT ĐẦU CHIẾU PHIM</button>
   </div>
 
-  <!-- Sân khấu chính -->
   <div id="stage" class="bg-school">
     <div id="location-tag">📍 Sân trường — Tan học chiều 23/12/2026</div>
     <div id="actors-layer"></div>
-
-    <!-- Hộp thoại -->
     <div id="dialogue-container" onclick="nextLine()">
       <div id="speaker-name">Người dẫn chuyện</div>
       <div id="dialogue-text">...</div>
@@ -297,19 +212,15 @@
     </div>
   </div>
 
-  <!-- Dải đen dưới -->
   <div class="letterbox">
-    <span id="scene-progress">Cảnh 1 / 16</span>
+    <span id="scene-progress">Cảnh 1 / 14</span>
     <span>Kịch bản & Đạo diễn: Hà Chi</span>
   </div>
 </div>
 
 <script>
-  // Bộ tạo hình Chibi SVG chuẩn theo mô tả của Hà Chi
   function createChibiSVG(charId, emotion = 'normal') {
     const blushOpacity = (emotion === 'shy' || emotion === 'happy') ? '0.85' : '0.45';
-    
-    // Biểu cảm miệng
     let mouthSVG = `<path d="M 145 182 Q 150 187 155 182" fill="none" stroke="#6e3d42" stroke-width="3" stroke-linecap="round"/>`;
     if (emotion === 'happy' || emotion === 'smirk') {
       mouthSVG = `<path d="M 142 180 Q 150 192 158 180 Z" fill="#f43f5e" stroke="#6e3d42" stroke-width="2.5"/>`;
@@ -319,7 +230,6 @@
       mouthSVG = `<circle cx="150" cy="183" r="4.5" fill="#f43f5e" stroke="#6e3d42" stroke-width="2.5"/>`;
     }
 
-    // Lông mày
     let browSVG = `
       <path d="M 98 124 Q 116 114 132 124" fill="none" stroke="#6e3d42" stroke-width="5" stroke-linecap="round"/>
       <path d="M 168 124 Q 184 114 202 124" fill="none" stroke="#6e3d42" stroke-width="5" stroke-linecap="round"/>
@@ -331,13 +241,24 @@
       `;
     }
 
-    // Tóc sau, tóc trước, phụ kiện & trang phục theo từng nhân vật
     let backHair = '', frontHair = '', accessories = '', outfit = '', faceDetails = '';
     const isGirl = ['hachi', 'havy', 'chihavy'].includes(charId);
 
-    // Đồng phục chuẩn
     if (isGirl) {
       outfit = `
         <path d="M 115 275 L 185 275 L 196 322 L 104 322 Z" fill="#2c3e50" stroke="#6e3d42" stroke-width="4.5"/>
         <path d="M 118 216 L 182 216 L 186 278 L 114 278 Z" fill="#ffffff" stroke="#6e3d42" stroke-width="4.5"/>
         <polygon points="150,232 138,226 140,242" fill="#e11d48" stroke="#6e3d42" stroke-width="3"/>
+        <polygon points="150,232 162,226 160,242" fill="#e11d48" stroke="#6e3d42" stroke-width="3"/>
+      `;
+    } else {
+      outfit = `
+        <path d="M 118 275 L 182 275 L 182 345 L 154 345 L 150 308 L 146 345 L 118 345 Z" fill="#1e293b" stroke="#6e3d42" stroke-width="4.5"/>
+        <path d="M 116 216 L 184 216 L 186 278 L 114 278 Z" fill="#ffffff" stroke="#6e3d42" stroke-width="4.5"/>
+        <line x1="150" y1="226" x2="150" y2="278" stroke="#cbd5e1" stroke-width="3"/>
+      `;
+    }
+
+    if (charId === 'hachi') {
+      backHair = `<path d="M 190 75 Q 255 65 265 145 Q 270 195 245 225 Q 235 190 220 175 Q 210 130 185 105 Z" fill="#2c2529" stroke="#6e3d42" stroke-width="4.5"/><ellipse cx="195" cy="88" rx="8" ry="12" transform="rotate(-25 195 88)" fill="#e11d48" stroke="#6e3d42" stroke-width="3.5"/>`;
+      frontHair = `<path d="M 76 135 C 72 62, 228 62, 224 135 C 216 118, 210 108, 206 126 L 192 126 L 186 112 L 180 126 L 162 126 L 156 110 L 150 126 L 130 126 L 124 112 L 118 126 L 96 126 C 92 108, 84 118, 76 135 Z" fill="#2c2529" stroke="#6e3d42" stroke-width="4.5"/>`;
