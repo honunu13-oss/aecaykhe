@@ -6,8 +6,8 @@
 <title>Nhật ký AE Cây Khế - Hồi 14</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0f0f13;display:flex;justify-content:center;align-items:center;min-height:100vh;font-family:'Segoe UI',Tahoma,sans-serif;color:#fff;user-select:none}
-#cinema-frame{width:100%;max-width:960px;height:580px;background:#1e1e24;position:relative;border-radius:16px;overflow:hidden;border:2px solid #2e2e38;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 50px rgba(0,0,0,.8)}
+body{background:#0f0f13;display:flex;justify-content:center;align-items:center;min-height:100vh;font-family:'Segoe UI',sans-serif;color:#fff;user-select:none}
+#cinema-frame{width:100%;max-width:960px;height:580px;background:#1e1e24;position:relative;border-radius:16px;overflow:hidden;border:2px solid #2e2e38;display:flex;flex-direction:column;justify-content:space-between}
 .letterbox{height:44px;background:#09090b;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:13px;color:#a1a1aa}
 .badge-ep{background:#e11d48;color:#fff;padding:3px 10px;border-radius:12px;font-weight:bold}
 #stage{flex:1;position:relative;overflow:hidden;transition:background .8s ease}
@@ -17,7 +17,7 @@ body{background:#0f0f13;display:flex;justify-content:center;align-items:center;m
 #location-tag{position:absolute;top:16px;left:20px;background:rgba(15,23,42,.85);color:#f8fafc;padding:6px 14px;border-radius:20px;font-size:13px;z-index:15}
 #actors-layer{position:absolute;bottom:135px;left:0;width:100%;height:300px;display:flex;justify-content:center;align-items:flex-end;gap:18px;z-index:10}
 .actor-box{display:flex;flex-direction:column;align-items:center;transition:transform .3s ease,filter .3s ease}
-.actor-box.speaking{transform:translateY(-12px) scale(1.06);filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
+.actor-box.speaking{transform:translateY(-12px) scale(1.06)}
 .actor-box.dimmed{filter:brightness(.75);transform:scale(.92)}
 .actor-label{background:rgba(15,23,42,.85);color:#f8fafc;padding:3px 12px;border-radius:12px;font-size:12px;font-weight:bold;margin-top:-12px;border:1px solid #475569}
 #dialogue-container{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:92%;height:130px;background:rgba(15,23,42,.94);border:2px solid #475569;border-radius:16px;padding:16px 24px;z-index:18;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
@@ -25,12 +25,11 @@ body{background:#0f0f13;display:flex;justify-content:center;align-items:center;m
 #dialogue-text{font-size:16px;line-height:1.5;color:#e2e8f0;flex:1;margin-top:6px}
 .next-hint{align-self:flex-end;font-size:12px;color:#94a3b8}
 button{background:#27272a;color:#fff;border:1px solid #3f3f46;padding:5px 12px;border-radius:8px;cursor:pointer;font-size:12px;margin-left:6px}
-button:hover{background:#3f3f46}
 button.active{background:#e11d48;border-color:#e11d48}
 #intro-screen{position:absolute;inset:0;background:rgba(9,9,11,.96);z-index:30;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
 #intro-screen h1{font-size:28px;color:#fda4af;margin-bottom:12px}
 #intro-screen p{color:#cbd5e1;max-width:500px;margin-bottom:24px;line-height:1.5}
-#start-btn{background:#e11d48;border:none;font-size:16px;padding:14px 32px;border-radius:30px;font-weight:bold;box-shadow:0 4px 20px rgba(225,29,72,.5)}
+#start-btn{background:#e11d48;border:none;font-size:16px;padding:14px 32px;border-radius:30px;font-weight:bold}
 .heart-fx{position:absolute;font-size:26px;pointer-events:none;z-index:16;animation:floatHeart 3s ease-out forwards}
 @keyframes floatHeart{0%{transform:translateY(0) scale(.7);opacity:1}100%{transform:translateY(-320px) scale(1.4);opacity:0}}
 </style>
@@ -65,31 +64,33 @@ button.active{background:#e11d48;border-color:#e11d48}
   </div>
 </div>
 <script>
-const script = new Array(
-  {bg:'bg-school',loc:'Sân trường — Tan học chiều 23/12/2026',actors:new Array({id:'duy',name:'Duy (RAM)',emo:'shy'},{id:'dung',name:'Đức Dũng',emo:'smirk'},{id:'vanan',name:'Văn An',emo:'happy'}),speaker:'Người dẫn chuyện',color:'#cbd5e1',text:'Chiều ngày 23/12/2026, không khí tan trường bỗng nóng hơn bao giờ hết. Duy (RAM) đã lên kế hoạch chốt hạ một chuyện cực kỳ quan trọng với Hạ Vy.',fx:''},
-  {bg:'bg-school',loc:'Sân trường — Tan học chiều 23/12/2026',actors:new Array({id:'duy',name:'Duy (RAM)',emo:'surprised'},{id:'dung',name:'Đức Dũng',emo:'surprised'},{id:'vanan',name:'Văn An',emo:'normal'}),speaker:'Duy (RAM)',color:'#38bdf8',text:'Khoan đã... sao xung quanh đây tự nhiên đông dữ vậy?! 6, 7 đứa đứng nhìn chằm chằm thế này thì nói kiểu gì được!',fx:''},
-  {bg:'bg-school',loc:'Sân trường — Tan học chiều 23/12/2026',actors:new Array({id:'duy',name:'Duy (RAM)',emo:'shy'},{id:'dung',name:'Đức Dũng',emo:'smirk'},{id:'vanan',name:'Văn An',emo:'happy'}),speaker:'Đức Dũng (Aurora)',color:'#facc15',text:'Đông khán giả quá bể kèo rồi! Rút quân thôi, đổi chiến thuật ngay lập tức!',fx:''},
-  {bg:'bg-school',loc:'Cổng trường — Pha đổi xe chiến thuật',actors:new Array({id:'dung',name:'Đức Dũng',emo:'happy'},{id:'havy',name:'Hạ Vy',emo:'surprised'},{id:'vanan',name:'Văn An',emo:'happy'}),speaker:'Người dẫn chuyện',color:'#cbd5e1',text:'Để tách Hạ Vy khỏi đám đông hóng hớt, cả hội tung ra chiêu đổi xe cực gắt: Đức Dũng trực tiếp lấy xe của Hạ Vy chạy đi, còn Hạ Vy lên xe đi cùng một bạn nữ lớp 8A1.',fx:''},
-  {bg:'bg-school',loc:'Cổng trường — Pha đổi xe chiến thuật',actors:new Array({id:'dung',name:'Đức Dũng',emo:'happy'},{id:'havy',name:'Hạ Vy',emo:'normal'},{id:'vanan',name:'Văn An',emo:'happy'}),speaker:'Văn An',color:'#4ade80',text:'(Cười tươi rạng rỡ, không còn chút vẻ giận dỗi nào như mấy hôm trước) Đi lẹ đi anh em, chuẩn bị vào việc!',fx:''},
-  {bg:'bg-street',loc:'Con đường yên tĩnh bên cạnh nhà Đức Dũng',actors:new Array({id:'duy',name:'Duy (RAM)',emo:'shy'},{id:'havy',name:'Hạ Vy',emo:'shy'}),speaker:'Người dẫn chuyện',color:'#cbd5e1',text:'Cuối cùng cũng tới điểm hẹn bí mật bên cạnh nhà Đức Dũng. Không còn 6–7 cặp mắt dòm ngó nữa, chỉ còn lại không gian yên tĩnh của hai người.',fx:''},
-  {bg:'bg-street',loc:'Con đường yên tĩnh bên cạnh nhà Đức Dũng',actors:new Array({id:'duy',name:'Duy (RAM)',emo:'shy'},{id:'havy',name:'Hạ Vy',emo:'shy'}),speaker:'Duy (RAM)',color:'#38bdf8',text:'Hạ Vy này... nãy ở trường đông người quá anh không nói được. Bây giờ chỉ có hai đứa mình ở đây thôi...',fx:''},
-  {bg:'bg-street',loc:'Con đường yên tĩnh bên cạnh nhà Đức Dũng',actors:new Array({id:'duy',name:'Duy (RAM)',emo:'shy'},{id:'havy',name:'Hạ Vy',emo:'shy'}),speaker:'Duy (RAM)',color:'#38bdf8',text:'"Làm ngyeu anh nha!" ❤️',fx:'heart'},
-  {bg:'bg-street',loc:'Con đường yên tĩnh bên cạnh nhà Đức Dũng',actors:new Array({id:'duy',name:'Duy (RAM)',emo:'surprised'},{id:'havy',name:'Hạ Vy',emo:'shy'}),speaker:'Hạ Vy',color:'#f472b6',text:'(Mặt đỏ ửng, cúi nhẹ đầu đầy ngại ngùng) "ư ừ =)" 💖',fx:'heart'},
-  {bg:'bg-street',loc:'Con đường yên tĩnh bên cạnh nhà Đức Dũng',actors:new Array({id:'duy',name:'Duy (RAM)',emo:'happy'},{id:'havy',name:'Hạ Vy',emo:'happy'},{id:'dung',name:'Đức Dũng',emo:'happy'}),speaker:'Cả hội AE Cây Khế',color:'#facc15',text:'CHỐT ĐƠN THÀNH CÔNG! Khoảnh khắc lịch sử của ngày 23/12/2026 chính thức được ghi vào sử sách AE Cây Khế! 🎉',fx:'heart'},
-  {bg:'bg-chat',loc:'Góc tâm sự — Sau giờ tan học',actors:new Array({id:'hachi',name:'Hà Chi',emo:'happy'},{id:'chihavy',name:'Chị Hà Vy',emo:'surprised'}),speaker:'Hà Chi',color:'#fb7185',text:'Chị Hà Vy ơi, em kể chị nghe vụ này chấn động luôn! Hồi chiều Duy vừa tỏ tình với Hạ Vy ngay cạnh nhà Đức Dũng xong!',fx:''},
-  {bg:'bg-chat',loc:'Góc tâm sự — Sau giờ tan học',actors:new Array({id:'hachi',name:'Hà Chi',emo:'happy'},{id:'chihavy',name:'Chị Hà Vy',emo:'happy'}),speaker:'Chị Hà Vy',color:'#c084fc',text:'(Cười tươi lộ rõ má lúm đồng tiền) Thật hả em?! Cuối cùng thì sau bao nhiêu hiểu lầm từ đầu tháng tới giờ cũng chịu nói ra rồi hả!',fx:''},
-  {bg:'bg-chat',loc:'Góc tâm sự — Sau giờ tan học',actors:new Array({id:'hachi',name:'Hà Chi',emo:'happy'},{id:'chihavy',name:'Chị Hà Vy',emo:'happy'}),speaker:'Hà Chi',color:'#fb7185',text:'Dạ vâng! Lúc đầu ở sân trường 6–7 người bu lại làm Duy ngại suýt bể kèo, may mà Đức Dũng nhanh trí đổi xe chở hộ, Văn An cũng cười tươi chứ không giận nữa. Xong Hạ Vy gật đầu "ư ừ =)" dễ thương xỉu!',fx:''},
-  {bg:'bg-chat',loc:'Hết Hồi 14 — Nhật ký AE Cây Khế',actors:new Array({id:'hachi',name:'Hà Chi',emo:'happy'},{id:'duy',name:'Duy (RAM)',emo:'happy'},{id:'havy',name:'Hạ Vy',emo:'happy'},{id:'dung',name:'Đức Dũng',emo:'happy'}),speaker:'Người dẫn chuyện',color:'#fda4af',text:'Từ những trận cãi vã nhóm chat tháng 8 cho đến cái gật đầu ngày 23/12... Hành trình của AE Cây Khế vẫn còn tiếp tục. Hẹn gặp lại ở những hồi tiếp theo! ❤️',fx:'heart'}
-);
-
-let audioCtx = null;
-let musicOn = true;
-let musicTimer = null;
-let noteStep = 0;
-const melody = new Array(261.63,329.63,392,493.88,523.25,493.88,392,329.63,220,261.63,329.63,392,440,392,329.63,261.63,174.61,220,261.63,349.23,392,349.23,261.63,220,196,246.94,293.66,392,440,392,293.66,246.94);
-
-function startBGM() {
-  if (!audioCtx) {
-</script>
+const script = [
+  {bg:'bg-school',loc:'Sân trường — Tan học chiều 23/12/2026',actors:[{id:'duy',name:'Duy (RAM)',emo:'shy'},{id:'dung',name:'Đức Dũng',emo:'smirk'},{id:'vanan',name:'Văn An',emo:'happy'}],speaker:'Người dẫn chuyện',color:'#cbd5e1',text:'Chiều ngày 23/12/2026, không khí tan trường bỗng nóng hơn bao giờ hết. Duy (RAM) đã lên kế hoạch chốt hạ một chuyện cực kỳ quan trọng với Hạ Vy.',fx:''},
+  {bg:'bg-school',loc:'Sân trường — Tan học chiều 23/12/2026',actors:[{id:'duy',name:'Duy (RAM)',emo:'surprised'},{id:'dung',name:'Đức Dũng',emo:'surprised'},{id:'vanan',name:'Văn An',emo:'normal'}],speaker:'Duy (RAM)',color:'#38bdf8',text:'Khoan đã... sao xung quanh đây tự nhiên đông dữ vậy?! 6, 7 đứa đứng nhìn chằm chằm thế này thì nói kiểu gì được!',fx:''},
+  {bg:'bg-school',loc:'Sân trường — Tan học chiều 23/12/2026',actors:[{id:'duy',name:'Duy (RAM)',emo:'shy'},{id:'dung',name:'Đức Dũng',emo:'smirk'},{id:'vanan',name:'Văn An',emo:'happy'}],speaker:'Đức Dũng (Aurora)',color:'#facc15',text:'Đông khán giả quá bể kèo rồi! Rút quân thôi, đổi chiến thuật ngay lập tức!',fx:''},
+  {bg:'bg-school',loc:'Cổng trường — Pha đổi xe chiến thuật',actors:[{id:'dung',name:'Đức Dũng',emo:'happy'},{id:'havy',name:'Hạ Vy',emo:'surprised'},{id:'vanan',name:'Văn An',emo:'happy'}],speaker:'Người dẫn chuyện',color:'#cbd5e1',text:'Để tách Hạ Vy khỏi đám đông hóng hớt, cả hội tung ra chiêu đổi xe cực gắt: Đức Dũng trực tiếp lấy xe của Hạ Vy chạy đi, còn Hạ Vy lên xe đi cùng một bạn nữ lớp 8A1.',fx:''},
+  {bg:'bg-school',loc:'Cổng trường — Pha đổi xe chiến thuật',actors:[{id:'dung',name:'Đức Dũng',emo:'happy'},{id:'havy',name:'Hạ Vy',emo:'normal'},{id:'vanan',name:'Văn An',emo:'happy'}],speaker:'Văn An',color:'#4ade80',text:'(Cười tươi rạng rỡ, không còn chút vẻ giận dỗi nào như mấy hôm trước) Đi lẹ đi anh em, chuẩn bị vào việc!',fx:''},
+  {bg:'bg-street',loc:'Con đường yên tĩnh bên cạnh nhà Đức Dũng',actors:[{id:'duy',name:'Duy (RAM)',emo:'shy'},{id:'havy',name:'Hạ Vy',emo:'shy'}],speaker:'Người dẫn chuyện',color:'#cbd5e1',text:'Cuối cùng cũng tới điểm hẹn bí mật bên cạnh nhà Đức Dũng. Không còn 6–7 cặp mắt dòm ngó nữa, chỉ còn lại không gian yên tĩnh của hai người.',fx:''},
+  {bg:'bg-street',loc:'Con đường yên tĩnh bên cạnh nhà Đức Dũng',actors:[{id:'duy',name:'Duy (RAM)',emo:'shy'},{id:'havy',name:'Hạ Vy',emo:'shy'}],speaker:'Duy (RAM)',color:'#38bdf8',text:'Hạ Vy này... nãy ở trường đông người quá anh không nói được. Bây giờ chỉ có hai đứa mình ở đây thôi...',fx:''},
+  {bg:'bg-street',loc:'Con đường yên tĩnh bên cạnh nhà Đức Dũng',actors:[{id:'duy',name:'Duy (RAM)',emo:'shy'},{id:'havy',name:'Hạ Vy',emo:'shy'}],speaker:'Duy (RAM)',color:'#38bdf8',text:'"Làm ngyeu anh nha!" ❤️',fx:'heart'},
+  {bg:'bg-street',loc:'Con đường yên tĩnh bên cạnh nhà Đức Dũng',actors:[{id:'duy',name:'Duy (RAM)',emo:'surprised'},{id:'havy',name:'Hạ Vy',emo:'shy'}],speaker:'Hạ Vy',color:'#f472b6',text:'(Mặt đỏ ửng, cúi nhẹ đầu đầy ngại ngùng) "ư ừ =)" 💖',fx:'heart'},
+  {bg:'bg-street',loc:'Con đường yên tĩnh bên cạnh nhà Đức Dũng',actors:[{id:'duy',name:'Duy (RAM)',emo:'happy'},{id:'havy',name:'Hạ Vy',emo:'happy'},{id:'dung',name:'Đức Dũng',emo:'happy'}],speaker:'Cả hội AE Cây Khế',color:'#facc15',text:'CHỐT ĐƠN THÀNH CÔNG! Khoảnh khắc lịch sử của ngày 23/12/2026 chính thức được ghi vào sử sách AE Cây Khế! 🎉',fx:'heart'},
+  {bg:'bg-chat',loc:'Góc tâm sự — Sau giờ tan học',actors:[{id:'hachi',name:'Hà Chi',emo:'happy'},{id:'chihavy',name:'Chị Hà Vy',emo:'surprised'}],speaker:'Hà Chi',color:'#fb7185',text:'Chị Hà Vy ơi, em kể chị nghe vụ này chấn động luôn! Hồi chiều Duy vừa tỏ tình với Hạ Vy ngay cạnh nhà Đức Dũng xong!',fx:''},
+  {bg:'bg-chat',loc:'Góc tâm sự — Sau giờ tan học',actors:[{id:'hachi',name:'Hà Chi',emo:'happy'},{id:'chihavy',name:'Chị Hà Vy',emo:'happy'}],speaker:'Chị Hà Vy',color:'#c084fc',text:'(Cười tươi lộ rõ má lúm đồng tiền) Thật hả em?! Cuối cùng thì sau bao nhiêu hiểu lầm từ đầu tháng tới giờ cũng chịu nói ra rồi hả!',fx:''},
+  {bg:'bg-chat',loc:'Góc tâm sự — Sau giờ tan học',actors:[{id:'hachi',name:'Hà Chi',emo:'happy'},{id:'chihavy',name:'Chị Hà Vy',emo:'happy'}],speaker:'Hà Chi',color:'#fb7185',text:'Dạ vâng! Lúc đầu ở sân trường 6–7 người bu lại làm Duy ngại suýt bể kèo, may mà Đức Dũng nhanh trí đổi xe chở hộ, Văn An cũng cười tươi chứ không giận nữa. Xong Hạ Vy gật đầu "ư ừ =)" dễ thương xỉu!',fx:''},
+  {bg:'bg-chat',loc:'Hết Hồi 14 — Nhật ký AE Cây Khế',actors:[{id:'hachi',name:'Hà Chi',emo:'happy'},{id:'duy',name:'Duy (RAM)',emo:'happy'},{id:'havy',name:'Hạ Vy',emo:'happy'},{id:'dung',name:'Đức Dũng',emo:'happy'}],speaker:'Người dẫn chuyện',color:'#fda4af',text:'Từ những trận cãi vã nhóm chat tháng 8 cho đến cái gật đầu ngày 23/12... Hành trình của AE Cây Khế vẫn còn tiếp tục. Hẹn gặp lại ở những hồi tiếp theo! ❤️',fx:'heart'}
+];
+let audioCtx=null,musicOn=true,musicTimer=null,noteStep=0;
+const melody=[261.63,329.63,392,493.88,523.25,493.88,392,329.63,220,261.63,329.63,392,440,392,329.63,261.63];
+function startBGM(){
+  if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;audioCtx=new AC();}
+  if(audioCtx.state'suspended')audioCtx.resume();
+  clearInterval(musicTimer);
+  musicTimer=setInterval(function(){
+    if(!musicOn||!audioCtx)return;
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type='sine';o.frequency.value=melody[noteStep%melody.length];
+    g.gain.setValueAtTime(0.08,audioCtx.currentTime);
+    </script>
 </body>
 </html>
