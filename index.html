@@ -1,221 +1,81 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nhật ký AE Cây Khế - Hồi 14</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #0f0f13;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      font-family: 'Segoe UI', Tahoma, sans-serif;
-      color: white;
-      user-select: none;
-    }
-    #cinema-frame {
-      width: 100%;
-      max-width: 960px;
-      height: 580px;
-      background: #1e1e24;
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 2px solid #2e2e38;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
-    }
-    .letterbox {
-      height: 44px;
-      background: #09090b;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 20px;
-      font-size: 13px;
-      color: #a1a1aa;
-    }
-    .badge-ep {
-      background: #e11d48;
-      color: white;
-      padding: 3px 10px;
-      border-radius: 12px;
-      font-weight: bold;
-    }
-    #stage {
-      flex: 1;
-      position: relative;
-      overflow: hidden;
-      transition: background 0.8s ease;
-    }
-    .bg-school { background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 65%, #cbd5e1 65%, #94a3b8 100%); }
-    .bg-street { background: linear-gradient(180deg, #fed7aa 0%, #ffedd5 62%, #d6d3d1 62%, #a8a29e 100%); }
-    .bg-chat { background: linear-gradient(180deg, #fbcfe8 0%, #fce7f3 65%, #f5d0fe 65%, #e879f9 100%); }
-    #location-tag {
-      position: absolute;
-      top: 16px;
-      left: 20px;
-      background: rgba(15, 23, 42, 0.85);
-      color: #f8fafc;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 13px;
-      z-index: 15;
-    }
-    #actors-layer {
-      position: absolute;
-      bottom: 135px;
-      left: 0;
-      width: 100%;
-      height: 300px;
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      gap: 18px;
-      z-index: 10;
-    }
-    .actor-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transition: transform 0.3s ease, filter 0.3s ease;
-    }
-    .actor-box.speaking {
-      transform: translateY(-12px) scale(1.06);
-      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.35));
-    }
-    .actor-box.dimmed {
-      filter: brightness(0.75);
-      transform: scale(0.92);
-    }
-    .actor-label {
-      background: rgba(15, 23, 42, 0.85);
-      color: #f8fafc;
-      padding: 3px 12px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: bold;
-      margin-top: -12px;
-      border: 1px solid #475569;
-    }
-    #dialogue-container {
-      position: absolute;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 92%;
-      height: 130px;
-      background: rgba(15, 23, 42, 0.94);
-      border: 2px solid #475569;
-      border-radius: 16px;
-      padding: 16px 24px;
-      z-index: 18;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    #speaker-name { font-size: 16px; font-weight: bold; color: #38bdf8; }
-    #dialogue-text { font-size: 16px; line-height: 1.5; color: #e2e8f0; flex: 1; margin-top: 6px; }
-    .next-hint { align-self: flex-end; font-size: 12px; color: #94a3b8; }
-    button {
-      background: #27272a;
-      color: white;
-      border: 1px solid #3f3f46;
-      padding: 5px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 12px;
-      margin-left: 6px;
-    }
-    button:hover { background: #3f3f46; }
-    button.active { background: #e11d48; border-color: #e11d48; }
-    #intro-screen {
-      position: absolute;
-      inset: 0;
-      background: rgba(9, 9, 11, 0.96);
-      z-index: 30;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 20px;
-    }
-    #intro-screen h1 { font-size: 28px; color: #fda4af; margin-bottom: 12px; }
-    #intro-screen p { color: #cbd5e1; max-width: 500px; margin-bottom: 24px; line-height: 1.5; }
-    #start-btn {
-      background: #e11d48;
-      border: none;
-      font-size: 16px;
-      padding: 14px 32px;
-      border-radius: 30px;
-      font-weight: bold;
-      box-shadow: 0 4px 20px rgba(225, 29, 72, 0.5);
-    }
-    .heart-fx {
-      position: absolute;
-      font-size: 26px;
-      pointer-events: none;
-      z-index: 16;
-      animation: floatHeart 3s ease-out forwards;
-    }
-    @keyframes floatHeart {
-      0% { transform: translateY(0) scale(0.7); opacity: 1; }
-      100% { transform: translateY(-320px) scale(1.4); opacity: 0; }
-    }
-  </style>
-</head>
-<body>
-
-<div id="cinema-frame">
-  <div class="letterbox">
-    <div><span class="badge-ep">HỒI 14</span> &nbsp; <strong>NHẬT KÝ AE CÂY KHẾ</strong> — 23/12/2026</div>
-    <div>
-      <button id="btn-music" class="active">🔊 Nhạc: BẬT</button>
-      <button id="btn-auto" class="active">▶ Tự động chiếu: BẬT</button>
-      <button id="btn-restart">↻ Xem lại</button>
-    </div>
-  </div>
-
-  <div id="intro-screen">
-    <h1>HỒI 14: LỜI TỎ TÌNH BÊN NHÀ ĐỨC DŨNG</h1>
-    <p>Ngày 23/12/2026 — Khi pha "tập kích" sân trường bất thành vì 6–7 cặp mắt hóng hớt, và màn đổi xe định mệnh mở đường cho câu nói khiến cả hội vỡ òa...</p>
-    <button id="start-btn">🎬 BẮT ĐẦU CHIẾU PHIM</button>
-  </div>
-
-  <div id="stage" class="bg-school">
-    <div id="location-tag">📍 Sân trường — Tan học chiều 23/12/2026</div>
-    <div id="actors-layer"></div>
-    <div id="dialogue-container">
-      <div id="speaker-name">Người dẫn chuyện</div>
-      <div id="dialogue-text">...</div>
-      <div class="next-hint">Đang tự động chiếu (hoặc bấm vào khung để tua nhanh) ➔</div>
-    </div>
-  </div>
-
-  <div class="letterbox">
-    <span id="scene-progress">Cảnh 1 / 14</span>
-    <span>Kịch bản & Đạo diễn: Hà Chi</span>
-  </div>
-</div>
-
-<script>
-const script = new Array(
-  { bg: 'bg-school', loc: '📍 Sân trường — Tan học chiều 23/12/2026', actors: new Array({id:'duy',name:'Duy (RAM)',emo:'shy'},{id:'dung',name:'Đức Dũng',emo:'smirk'},{id:'vanan',name:'Văn An',emo:'happy'}), speaker: 'Người dẫn chuyện', color: '#cbd5e1', text: 'Chiều ngày 23/12/2026, không khí tan trường bỗng nóng hơn bao giờ hết. Duy (RAM) đã lên kế hoạch chốt hạ một chuyện cực kỳ quan trọng với Hạ Vy.' },
-  { bg: 'bg-school', loc: '📍 Sân trường — Tan học chiều 23/12/2026', actors: new Array({id:'duy',name:'Duy (RAM)',emo:'surprised'},{id:'dung',name:'Đức Dũng',emo:'surprised'},{id:'vanan',name:'Văn An',emo:'normal'}), speaker: 'Duy (RAM)', color: '#38bdf8', text: 'Khoan đã... sao xung quanh đây tự nhiên đông dữ vậy?! 6, 7 đứa đứng nhìn chằm chằm thế này thì nói kiểu gì được!' },
-  { bg: 'bg-school', loc: '📍 Sân trường — Tan học chiều 23/12/2026', actors: new Array({id:'duy',name:'Duy (RAM)',emo:'shy'},{id:'dung',name:'Đức Dũng',emo:'smirk'},{id:'vanan',name:'Văn An',emo:'happy'}), speaker: 'Đức Dũng (Aurora)', color: '#facc15', text: 'Đông khán giả quá bể kèo rồi! Rút quân thôi, đổi chiến thuật ngay lập tức!' },
-  { bg: 'bg-school', loc: '📍 Cổng trường — Pha đổi xe chiến thuật', actors: new Array({id:'dung',name:'Đức Dũng',emo:'happy'},{id:'havy',name:'Hạ Vy',emo:'surprised'},{id:'vanan',name:'Văn An',emo:'happy'}), speaker: 'Người dẫn chuyện', color: '#cbd5e1', text: 'Để tách Hạ Vy khỏi đám đông hóng hớt, cả hội tung ra chiêu đổi xe cực gắt: Đức Dũng trực tiếp lấy xe của Hạ Vy chạy đi, còn Hạ Vy lên xe đi cùng một bạn nữ lớp 8A1.' },
-  { bg: 'bg-school', loc: '📍 Cổng trường — Pha đổi xe chiến thuật', actors: new Array({id:'dung',name:'Đức Dũng',emo:'happy'},{id:'havy',name:'Hạ Vy',emo:'normal'},{id:'vanan',name:'Văn An',emo:'happy'}), speaker: 'Văn An', color: '#4ade80', text: '(Cười tươi rạng rỡ, không còn chút vẻ giận dỗi nào như mấy hôm trước) Đi lẹ đi anh em, chuẩn bị vào việc!' },
-  { bg: 'bg-street', loc: '📍 Con đường yên tĩnh bên cạnh nhà Đức Dũng', actors: new Array({id:'duy',name:'Duy (RAM)',emo:'shy'},{id:'havy',name:'Hạ Vy',emo:'shy'}), speaker: 'Người dẫn chuyện', color: '#cbd5e1', text: 'Cuối cùng cũng tới điểm hẹn bí mật bên cạnh nhà Đức Dũng. Không còn 6–7 cặp mắt dòm ngó nữa, chỉ còn lại không gian yên tĩnh của hai người.' },
-  { bg: 'bg-street', loc: '📍 Con đường yên tĩnh bên cạnh nhà Đức Dũng', actors: new Array({id:'duy',name:'Duy (RAM)',emo:'shy'},{id:'havy',name:'Hạ Vy',emo:'shy'}), speaker: 'Duy (RAM)', color: '#38bdf8', text: 'Hạ Vy này... nãy ở trường đông người quá anh không nói được. Bây giờ chỉ có hai đứa mình ở đây thôi...' },
-  { bg: 'bg-street', loc: '📍 Con đường yên tĩnh bên cạnh nhà Đức Dũng', actors: new Array({id:'duy',name:'Duy (RAM)',emo:'shy'},{id:'havy',name:'Hạ Vy',emo:'shy'}), speaker: 'Duy (RAM)', color: '#38bdf8', text: '« Làm ngyeu anh nha! » ❤️', fx: 'heart' },
-  { bg: 'bg-street', loc: '📍 Con đường yên tĩnh bên cạnh nhà Đức Dũng', actors: new Array({id:'duy',name:'Duy (RAM)',emo:'surprised'},{id:'havy',name:'Hạ Vy',emo:'shy'}), speaker: 'Hạ Vy', color: '#f472b6', text: '(Mặt đỏ ửng, cúi nhẹ đầu đầy ngại ngùng) « ư ừ =) » 💖', fx: 'heart' },
-  { bg: 'bg-street', loc: '📍 Con đường yên tĩnh bên cạnh nhà Đức Dũng', actors: new Array({id:'duy',name:'Duy (RAM)',emo:'happy'},{id:'havy',name:'Hạ Vy',emo:'happy'},{id:'dung',name:'Đức Dũng',emo:'happy'}), speaker: 'Cả hội AE Cây Khế', color: '#facc15', text: 'CHỐT ĐƠN THÀNH CÔNG! Khoảnh khắc lịch sử của ngày 23/12/2026 chính thức được ghi vào sử sách AE Cây Khế! 🎉', fx: 'heart' },
-  { bg: 'bg-chat', loc: '📍 Góc tâm sự — Sau giờ tan học', actors: new Array({id:'hachi',name:'Hà Chi',emo:'happy'},{id:'chihavy',name:'Chị Hà Vy',emo:'surprised'}), speaker: 'Hà Chi', color: '#fb7185', text: 'Chị Hà Vy ơi, em kể chị nghe vụ này chấn động luôn! Hồi chiều Duy vừa tỏ tình với Hạ Vy ngay cạnh nhà Đức Dũng xong!' },
+if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;audioCtx=new AC();}
+if(audioCtx.state==='suspended')audioCtx.resume();
+clearInterval(musicTimer);
+musicTimer=setInterval(function(){
+if(!musicOn||!audioCtx)return;
+const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+o.type='sine';o.frequency.value=melody.at(noteStep%melody.length);
+g.gain.setValueAtTime(0.08,audioCtx.currentTime);
+g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.9);
+o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+0.95);noteStep++;
+},480);
+}
+function drawChibi(canvas,charId,emotion,time){
+const ctx=canvas.getContext('2d');ctx.clearRect(0,0,170,250);
+const bob=Math.sin(time0.005)3.5;
+const isGirl=(charId==='hachi'||charId==='havy'||charId==='chihavy');ctx.save();ctx.translate(85,130+bob);ctx.lineWidth=3;ctx.strokeStyle='#6e3d42';ctx.lineJoin='round';
+ctx.fillStyle=(charId==='chihavy')?'#3b2f35':'#262125';
+if(charId==='hachi'){ctx.beginPath();ctx.moveTo(26,-42);ctx.quadraticCurveTo(68,-48,72,2);ctx.quadraticCurveTo(72,34,56,48);ctx.quadraticCurveTo(48,22,28,-22);ctx.fill();ctx.stroke();ctx.fillStyle='#e11d48';ctx.beginPath();ctx.arc(30,-36,6,0,Math.PI2);ctx.fill();ctx.stroke();}
+else if(charId==='havy'){ctx.fillRect(-48,-28,96,152);ctx.strokeRect(-48,-28,96,152);}
+else if(charId==='chihavy'){ctx.beginPath();ctx.arc(38,-12,18,0,Math.PI2);ctx.fill();ctx.stroke();}
+else if(charId==='duy'){ctx.fillRect(-45,-10,90,48);ctx.strokeRect(-45,-10,90,48);}
+ctx.fillStyle='#fff2ee';ctx.fillRect(-7,34,14,14);ctx.strokeRect(-7,34,14,14);ctx.fillRect(-16,100,12,42);ctx.strokeRect(-16,100,12,42);ctx.fillRect(4,100,12,42);ctx.strokeRect(4,100,12,42);
+if(isGirl){ctx.fillStyle='#2c3e50';ctx.beginPath();ctx.moveTo(-22,82);ctx.lineTo(22,82);ctx.lineTo(28,112);ctx.lineTo(-28,112);ctx.closePath();ctx.fill();ctx.stroke();}
+else{ctx.fillStyle='#1e293b';ctx.fillRect(-18,82,36,42);ctx.strokeRect(-18,82,36,42);}
+ctx.fillStyle='#ffffff';ctx.fillRect(-20,46,40,38);ctx.strokeRect(-20,46,40,38);
+if(isGirl){ctx.fillStyle='#e11d48';ctx.beginPath();ctx.moveTo(0,56);ctx.lineTo(-8,51);ctx.lineTo(-7,62);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(0,56);ctx.lineTo(8,51);ctx.lineTo(7,62);ctx.closePath();ctx.fill();ctx.stroke();}
+else{ctx.fillStyle='#1d4ed8';ctx.beginPath();ctx.moveTo(-3,52);ctx.lineTo(3,52);ctx.lineTo(2,78);ctx.lineTo(-2,78);ctx.closePath();ctx.fill();}
+ctx.fillStyle='#fff2ee';ctx.beginPath();ctx.arc(0,-6,42,0,Math.PI2);ctx.fill();ctx.stroke();
+ctx.fillStyle=(emotion==='shy'||emotion==='happy')?'rgba(251,113,133,0.68)':'rgba(251,113,133,0.35)';
+ctx.beginPath();ctx.ellipse(-25,12,8,4,0,0,Math.PI2);ctx.fill();ctx.beginPath();ctx.ellipse(25,12,8,4,0,0,Math.PI2);ctx.fill();
+if(charId==='chihavy'){ctx.fillStyle='#be185d';ctx.beginPath();ctx.arc(-28,16,2,0,Math.PI2);ctx.fill();ctx.beginPath();ctx.arc(28,16,2,0,Math.PI2);ctx.fill();}
+else if(charId==='vanan'){ctx.fillStyle='#9a3412';ctx.beginPath();ctx.arc(-24,10,1.4,0,Math.PI2);ctx.fill();ctx.beginPath();ctx.arc(-19,14,1.2,0,Math.PI2);ctx.fill();ctx.beginPath();ctx.arc(24,11,1.4,0,Math.PI2);ctx.fill();}
+ctx.fillStyle='#3b1f24';ctx.beginPath();ctx.ellipse(-18,-2,5,8,0,0,Math.PI2);ctx.fill();ctx.beginPath();ctx.ellipse(18,-2,5,8,0,0,Math.PI2);ctx.fill();
+ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(-20,-5,2,0,Math.PI2);ctx.fill();ctx.beginPath();ctx.arc(16,-5,2,0,Math.PI2);ctx.fill();
+ctx.beginPath();ctx.arc(0,16,5,0,Math.PI);ctx.stroke();
+ctx.fillStyle=(charId==='chihavy')?'#3b2f35':'#262125';
+if(charId==='hachi'){ctx.beginPath();ctx.moveTo(-42,-12);ctx.arc(0,-12,42,Math.PI,0);ctx.lineTo(42,-12);ctx.lineTo(-42,-12);ctx.fill();ctx.stroke();ctx.fillStyle='#111827';ctx.fillRect(14,-30,16,6);}
+else if(charId==='havy'){ctx.beginPath();ctx.arc(0,-12,42,Math.PI,0);ctx.lineTo(28,-12);ctx.lineTo(20,-22);ctx.lineTo(10,-12);ctx.lineTo(0,-22);ctx.lineTo(-10,-12);ctx.lineTo(-20,-22);ctx.lineTo(-28,-12);ctx.closePath();ctx.fill();ctx.stroke();}
+else if(charId==='dung'){ctx.beginPath();ctx.arc(0,-14,42,Math.PI,0);ctx.arc(-24,-34,11,0,Math.PI2);ctx.arc(0,-40,13,0,Math.PI2);ctx.arc(24,-34,11,0,Math.PI*2);ctx.fill();ctx.stroke();}
+else{ctx.beginPath();ctx.arc(0,-14,42,Math.PI,0);ctx.lineTo(24,-22);ctx.lineTo(10,-12);ctx.lineTo(0,-24);ctx.lineTo(-14,-12);ctx.lineTo(-26,-22);ctx.closePath();ctx.fill();ctx.stroke();}
+if(charId==='hachi'){ctx.strokeStyle='#cbd5e1';ctx.fillStyle='rgba(255,255,255,0.25)';ctx.lineWidth=2.2;ctx.fillRect(-30,-12,22,20);ctx.strokeRect(-30,-12,22,20);ctx.fillRect(8,-12,22,20);ctx.strokeRect(8,-12,22,20);ctx.beginPath();ctx.moveTo(-8,-2);ctx.lineTo(8,-2);ctx.stroke();}
+else if(charId==='duy'||charId==='dung'){ctx.strokeStyle=(charId==='duy')?'#0284c7':'#18181b';ctx.lineWidth=2.5;ctx.strokeRect(-30,-12,22,20);ctx.strokeRect(8,-12,22,20);ctx.beginPath();ctx.moveTo(-8,-2);ctx.lineTo(8,-2);ctx.stroke();}
+ctx.restore();
+}
+let currentIndex=0,autoPlay=true,autoTimer=null,typingTimer=null,isTyping=false,activeCanvases=new Array();
+function animateLoop(t){for(let i=0;i<activeCanvases.length;i++){const m=activeCanvases.at(i);drawChibi(m.cv,m.id,m.emo,t);}requestAnimationFrame(animateLoop);}
+requestAnimationFrame(animateLoop);
+function spawnHearts(){
+const ic=new Array('❤️','💖','💕','💗');
+for(let i=0;i<12;i++){setTimeout(function(){const el=document.createElement('div');el.className='heart-fx';el.textContent=ic.at(i%ic.length);el.style.left=(20+Math.random()60)+'%';el.style.bottom='140px';document.getElementById('stage').appendChild(el);setTimeout(function(){el.remove();},3000);},i200);}
+}
+function scheduleNext(){clearTimeout(autoTimer);if(autoPlay&&currentIndex<script.length-1){autoTimer=setTimeout(nextLine,3200);}}
+function renderScene(index){
+const sc=script.at(index);
+document.getElementById('stage').className=sc.bg;
+document.getElementById('location-tag').textContent=sc.loc;
+document.getElementById('scene-progress').textContent='Cảnh '+(index+1)+' / '+script.length;
+document.getElementById('speaker-name').textContent=sc.speaker;
+document.getElementById('speaker-name').style.color=sc.color;
+const layer=document.getElementById('actors-layer');layer.innerHTML='';activeCanvases=new Array();
+for(let i=0;i<sc.actors.length;i++){
+const ac=sc.actors.at(i),box=document.createElement('div'),sp=sc.speaker.includes(ac.name)||sc.speaker.includes('Cả hội');
+box.className='actor-box '+(sp?'speaking':'dimmed');
+const cv=document.createElement('canvas');cv.width=170;cv.height=250;box.appendChild(cv);
+const lbl=document.createElement('div');lbl.className='actor-label';lbl.textContent=ac.name;box.appendChild(lbl);
+layer.appendChild(box);activeCanvases.push({cv:cv,id:ac.id,emo:ac.emo});
+}
+if(sc.fx==='heart')spawnHearts();
+const txtEl=document.getElementById('dialogue-text');txtEl.textContent='';clearInterval(typingTimer);isTyping=true;let c=0;
+typingTimer=setInterval(function(){if(c<sc.text.length){txtEl.textContent+=sc.text.charAt(c);c++;}else{clearInterval(typingTimer);isTyping=false;scheduleNext();}},28);
+}
+function nextLine(){
+const sc=script.at(currentIndex);
+if(isTyping){clearInterval(typingTimer);document.getElementById('dialogue-text').textContent=sc.text;isTyping=false;scheduleNext();return;}
+if(currentIndex<script.length-1){currentIndex++;renderScene(currentIndex);}
+}
+document.getElementById('start-btn').onclick=function(){document.getElementById('intro-screen').style.display='none';startBGM();currentIndex=0;renderScene(0);};
+document.getElementById('btn-restart').onclick=function(){clearTimeout(autoTimer);currentIndex=0;renderScene(0);};
+document.getElementById('btn-auto').onclick=function(){autoPlay=!autoPlay;this.textContent=autoPlay?'▶ Tự động: BẬT':'▶ Tự động: TẮT';this.classList.toggle('active',autoPlay);if(autoPlay&&!isTyping)scheduleNext();else clearTimeout(autoTimer);};
+document.getElementById('btn-music').onclick=function(){musicOn=!musicOn;this.textContent=musicOn?'🔊 Nhạc: BẬT':'🔇 Nhạc: TẮT';this.classList.toggle('active',musicOn);if(musicOn)startBGM();};
+document.getElementById('dialogue-container').onclick=nextLine;
