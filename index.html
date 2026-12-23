@@ -52,7 +52,7 @@
     #stage {
       flex: 1;
       position: relative;
-      transition: background 1s ease;
+      transition: background 0.8s ease;
       overflow: hidden;
     }
     .bg-school { background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 65%, #cbd5e1 65%, #94a3b8 100%); }
@@ -62,7 +62,7 @@
       position: absolute;
       top: 16px;
       left: 20px;
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.8);
       color: #f8fafc;
       padding: 6px 14px;
       border-radius: 20px;
@@ -78,44 +78,28 @@
       display: flex;
       justify-content: center;
       align-items: flex-end;
-      gap: 20px;
-      padding: 0 30px;
+      gap: 15px;
+      padding: 0 20px;
       z-index: 10;
     }
     .actor-box {
-      width: 200px;
-      height: 290px;
+      width: 190px;
+      height: 280px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-      transform-origin: bottom center;
-      opacity: 0;
-      transform: translateY(30px) scale(0.9);
+      transition: transform 0.4s ease, filter 0.4s ease;
     }
-    .actor-box.visible { opacity: 1; transform: translateY(0) scale(0.95); }
     .actor-box.speaking {
-      transform: translateY(-8px) scale(1.05);
-      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.25));
+      transform: translateY(-10px) scale(1.06);
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.28));
       z-index: 12;
     }
-    .actor-box.dimmed { filter: brightness(0.75); transform: translateY(0) scale(0.92); }
-    @keyframes idleBreathe {
-      0%, 100% { transform: translateY(0px) scaleY(1); }
-      50% { transform: translateY(-4px) scaleY(1.015); }
+    .actor-box.dimmed {
+      filter: brightness(0.75);
+      transform: translateY(0) scale(0.92);
     }
-    .chibi-svg {
-      width: 190px;
-      height: 270px;
-      animation: idleBreathe 2.8s ease-in-out infinite;
-      transform-origin: bottom center;
-    }
-    @keyframes blinkEyes {
-      0%, 92%, 100% { transform: scaleY(1); }
-      95% { transform: scaleY(0.1); }
-    }
-    .eyes-group { transform-origin: center 150px; animation: blinkEyes 4.2s infinite; }
     #dialogue-container {
       position: absolute;
       bottom: 14px;
@@ -123,7 +107,7 @@
       transform: translateX(-50%);
       width: 92%;
       height: 130px;
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.94);
       border: 2px solid #475569;
       border-radius: 16px;
       padding: 16px 24px;
@@ -136,14 +120,13 @@
     }
     #speaker-name { font-size: 16px; font-weight: bold; color: #38bdf8; margin-bottom: 6px; }
     #dialogue-text { font-size: 16.5px; line-height: 1.5; color: #e2e8f0; flex: 1; }
-    .next-hint { align-self: flex-end; font-size: 12px; color: #94a3b8; animation: pulseHint 1.2s infinite; }
-    @keyframes pulseHint { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+    .next-hint { align-self: flex-end; font-size: 12px; color: #94a3b8; }
     .controls { display: flex; gap: 10px; }
     button {
       background: #334155;
       color: white;
       border: none;
-      padding: 4px 12px;
+      padding: 6px 14px;
       border-radius: 8px;
       cursor: pointer;
       font-size: 12px;
@@ -164,7 +147,7 @@
     #intro-screen {
       position: absolute;
       inset: 0;
-      background: rgba(10, 10, 14, 0.94);
+      background: rgba(10, 10, 14, 0.96);
       z-index: 30;
       display: flex;
       flex-direction: column;
@@ -174,7 +157,7 @@
       color: white;
       padding: 20px;
     }
-    #intro-screen h1 { font-size: 30px; color: #fda4af; margin-bottom: 10px; }
+    #intro-screen h1 { font-size: 28px; color: #fda4af; margin-bottom: 12px; }
     #intro-screen p { color: #cbd5e1; max-width: 500px; margin-bottom: 24px; line-height: 1.5; }
     #start-btn {
       background: #e11d48;
@@ -182,6 +165,7 @@
       padding: 12px 28px;
       border-radius: 30px;
       font-weight: bold;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -191,21 +175,21 @@
   <div class="letterbox">
     <div><span class="badge-ep">HỒI 14</span> &nbsp; <strong>NHẬT KÝ AE CÂY KHẾ</strong> — 23/12/2026</div>
     <div class="controls">
-      <button id="btn-auto" onclick="toggleAutoPlay()">▶ Tự động chạy: TẮT</button>
-      <button onclick="restartScene()">↻ Xem lại</button>
+      <button id="btn-auto">▶ Tự động chạy: TẮT</button>
+      <button id="btn-restart">↻ Xem lại</button>
     </div>
   </div>
 
   <div id="intro-screen">
     <h1>HỒI 14: LỜI TỎ TÌNH BÊN NHÀ ĐỨC DŨNG</h1>
     <p>Ngày 23/12/2026 — Khi pha "tập kích" sân trường bất thành vì 6–7 cặp mắt hóng hớt, và màn đổi xe định mệnh mở đường cho câu nói khiến cả hội vỡ òa...</p>
-    <button id="start-btn" onclick="startMovie()">🎬 BẮT ĐẦU CHIẾU PHIM</button>
+    <button id="start-btn">🎬 BẮT ĐẦU CHIẾU PHIM</button>
   </div>
 
   <div id="stage" class="bg-school">
     <div id="location-tag">📍 Sân trường — Tan học chiều 23/12/2026</div>
     <div id="actors-layer"></div>
-    <div id="dialogue-container" onclick="nextLine()">
+    <div id="dialogue-container">
       <div id="speaker-name">Người dẫn chuyện</div>
       <div id="dialogue-text">...</div>
       <div class="next-hint">Bấm vào khung thoại để tiếp tục ➔</div>
@@ -219,46 +203,70 @@
 </div>
 
 <script>
-  function createChibiSVG(charId, emotion = 'normal') {
-    const blushOpacity = (emotion === 'shy' || emotion === 'happy') ? '0.85' : '0.45';
-    let mouthSVG = `<path d="M 145 182 Q 150 187 155 182" fill="none" stroke="#6e3d42" stroke-width="3" stroke-linecap="round"/>`;
-    if (emotion === 'happy' || emotion === 'smirk') {
-      mouthSVG = `<path d="M 142 180 Q 150 192 158 180 Z" fill="#f43f5e" stroke="#6e3d42" stroke-width="2.5"/>`;
-    } else if (emotion === 'shy') {
-      mouthSVG = `<path d="M 144 184 Q 147 181 150 184 Q 153 181 156 184" fill="none" stroke="#6e3d42" stroke-width="2.8" stroke-linecap="round"/>`;
-    } else if (emotion === 'surprised') {
-      mouthSVG = `<circle cx="150" cy="183" r="4.5" fill="#f43f5e" stroke="#6e3d42" stroke-width="2.5"/>`;
-    }
-
-    let browSVG = `
-      <path d="M 98 124 Q 116 114 132 124" fill="none" stroke="#6e3d42" stroke-width="5" stroke-linecap="round"/>
-      <path d="M 168 124 Q 184 114 202 124" fill="none" stroke="#6e3d42" stroke-width="5" stroke-linecap="round"/>
-    `;
-    if (emotion === 'shy') {
-      browSVG = `
-        <path d="M 98 120 Q 116 124 132 126" fill="none" stroke="#6e3d42" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M 168 126 Q 184 124 202 120" fill="none" stroke="#6e3d42" stroke-width="4.5" stroke-linecap="round"/>
-      `;
-    }
-
-    let backHair = '', frontHair = '', accessories = '', outfit = '', faceDetails = '';
-    const isGirl = ['hachi', 'havy', 'chihavy'].includes(charId);
-
-    if (isGirl) {
-      outfit = `
-        <path d="M 115 275 L 185 275 L 196 322 L 104 322 Z" fill="#2c3e50" stroke="#6e3d42" stroke-width="4.5"/>
-        <path d="M 118 216 L 182 216 L 186 278 L 114 278 Z" fill="#ffffff" stroke="#6e3d42" stroke-width="4.5"/>
-        <polygon points="150,232 138,226 140,242" fill="#e11d48" stroke="#6e3d42" stroke-width="3"/>
-        <polygon points="150,232 162,226 160,242" fill="#e11d48" stroke="#6e3d42" stroke-width="3"/>
-      `;
-    } else {
-      outfit = `
-        <path d="M 118 275 L 182 275 L 182 345 L 154 345 L 150 308 L 146 345 L 118 345 Z" fill="#1e293b" stroke="#6e3d42" stroke-width="4.5"/>
-        <path d="M 116 216 L 184 216 L 186 278 L 114 278 Z" fill="#ffffff" stroke="#6e3d42" stroke-width="4.5"/>
-        <line x1="150" y1="226" x2="150" y2="278" stroke="#cbd5e1" stroke-width="3"/>
-      `;
-    }
-
-    if (charId === 'hachi') {
-      backHair = `<path d="M 190 75 Q 255 65 265 145 Q 270 195 245 225 Q 235 190 220 175 Q 210 130 185 105 Z" fill="#2c2529" stroke="#6e3d42" stroke-width="4.5"/><ellipse cx="195" cy="88" rx="8" ry="12" transform="rotate(-25 195 88)" fill="#e11d48" stroke="#6e3d42" stroke-width="3.5"/>`;
-      frontHair = `<path d="M 76 135 C 72 62, 228 62, 224 135 C 216 118, 210 108, 206 126 L 192 126 L 186 112 L 180 126 L 162 126 L 156 110 L 150 126 L 130 126 L 124 112 L 118 126 L 96 126 C 92 108, 84 118, 76 135 Z" fill="#2c2529" stroke="#6e3d42" stroke-width="4.5"/>`;
+const script = [
+  {
+    bg: 'bg-school', loc: '📍 Sân trường — Tan học chiều 23/12/2026',
+    actors: [{ id: 'duy', name: 'Duy (RAM)', emo: 'shy' }, { id: 'dung', name: 'Đức Dũng', emo: 'smirk' }, { id: 'vanan', name: 'Văn An', emo: 'happy' }],
+    speaker: 'Người dẫn chuyện', color: '#cbd5e1',
+    text: 'Chiều ngày 23/12/2026, không khí tan trường bỗng nóng hơn bao giờ hết. Duy (RAM) đã lên kế hoạch chốt hạ một chuyện cực kỳ quan trọng với Hạ Vy.'
+  },
+  {
+    bg: 'bg-school', loc: '📍 Sân trường — Tan học chiều 23/12/2026',
+    actors: [{ id: 'duy', name: 'Duy (RAM)', emo: 'surprised' }, { id: 'dung', name: 'Đức Dũng', emo: 'surprised' }, { id: 'vanan', name: 'Văn An', emo: 'normal' }],
+    speaker: 'Duy (RAM)', color: '#38bdf8',
+    text: 'Khoan đã... sao xung quanh đây tự nhiên đông dữ vậy?! 6, 7 đứa đứng nhìn chằm chằm thế này thì nói kiểu gì được!'
+  },
+  {
+    bg: 'bg-school', loc: '📍 Sân trường — Tan học chiều 23/12/2026',
+    actors: [{ id: 'duy', name: 'Duy (RAM)', emo: 'shy' }, { id: 'dung', name: 'Đức Dũng', emo: 'smirk' }, { id: 'vanan', name: 'Văn An', emo: 'happy' }],
+    speaker: 'Đức Dũng (Aurora)', color: '#facc15',
+    text: 'Đông khán giả quá bể kèo rồi! Rút quân thôi, đổi chiến thuật ngay lập tức!'
+  },
+  {
+    bg: 'bg-school', loc: '📍 Cổng trường — Pha đổi xe chiến thuật',
+    actors: [{ id: 'dung', name: 'Đức Dũng', emo: 'happy' }, { id: 'havy', name: 'Hạ Vy', emo: 'surprised' }, { id: 'vanan', name: 'Văn An', emo: 'happy' }],
+    speaker: 'Người dẫn chuyện', color: '#cbd5e1',
+    text: 'Để tách Hạ Vy khỏi đám đông hóng hớt, cả hội tung ra chiêu đổi xe cực gắt: Đức Dũng trực tiếp lấy xe của Hạ Vy chạy đi, còn Hạ Vy lên xe đi cùng một bạn nữ lớp 8A1.'
+  },
+  {
+    bg: 'bg-school', loc: '📍 Cổng trường — Pha đổi xe chiến thuật',
+    actors: [{ id: 'dung', name: 'Đức Dũng', emo: 'happy' }, { id: 'havy', name: 'Hạ Vy', emo: 'normal' }, { id: 'vanan', name: 'Văn An', emo: 'happy' }],
+    speaker: 'Văn An', color: '#4ade80',
+    text: '(Cười tươi rạng rỡ, không còn chút vẻ giận dỗi nào như mấy hôm trước) Đi lẹ đi anh em, chuẩn bị vào việc!'
+  },
+  {
+    bg: 'bg-street', loc: '📍 Con đường yên tĩnh bên cạnh nhà Đức Dũng',
+    actors: [{ id: 'duy', name: 'Duy (RAM)', emo: 'shy' }, { id: 'havy', name: 'Hạ Vy', emo: 'shy' }],
+    speaker: 'Người dẫn chuyện', color: '#cbd5e1',
+    text: 'Cuối cùng cũng tới điểm hẹn bí mật bên cạnh nhà Đức Dũng. Không còn 6–7 cặp mắt dòm ngó nữa, chỉ còn lại không gian yên tĩnh của hai người.'
+  },
+  {
+    bg: 'bg-street', loc: '📍 Con đường yên tĩnh bên cạnh nhà Đức Dũng',
+    actors: [{ id: 'duy', name: 'Duy (RAM)', emo: 'shy' }, { id: 'havy', name: 'Hạ Vy', emo: 'shy' }],
+    speaker: 'Duy (RAM)', color: '#38bdf8',
+    text: 'Hạ Vy này... nãy ở trường đông người quá anh không nói được. Bây giờ chỉ có hai đứa mình ở đây thôi...'
+  },
+  {
+    bg: 'bg-street', loc: '📍 Con đường yên tĩnh bên cạnh nhà Đức Dũng',
+    actors: [{ id: 'duy', name: 'Duy (RAM)', emo: 'shy' }, { id: 'havy', name: 'Hạ Vy', emo: 'shy' }],
+    speaker: 'Duy (RAM)', color: '#38bdf8',
+    text: '« Làm ngyeu anh nha! »',
+    effect: 'hearts'
+  },
+  {
+    bg: 'bg-street', loc: '📍 Con đường yên tĩnh bên cạnh nhà Đức Dũng',
+    actors: [{ id: 'duy', name: 'Duy (RAM)', emo: 'surprised' }, { id: 'havy', name: 'Hạ Vy', emo: 'shy' }],
+    speaker: 'Hạ Vy', color: '#f472b6',
+    text: '(Mặt đỏ ửng, cúi nhẹ đầu đầy ngại ngùng) « ư ừ =) »',
+    effect: 'hearts'
+  },
+  {
+    bg: 'bg-street', loc: '📍 Con đường yên tĩnh bên cạnh nhà Đức Dũng',
+    actors: [{ id: 'duy', name: 'Duy (RAM)', emo: 'happy' }, { id: 'havy', name: 'Hạ Vy', emo: 'happy' }, { id: 'dung', name: 'Đức Dũng', emo: 'happy' }],
+    speaker: 'Cả hội AE Cây Khế', color: '#facc15',
+    text: 'CHỐT ĐƠN THÀNH CÔNG! Khoảnh khắc lịch sử của ngày 23/12/2026 chính thức được ghi vào sử sách AE Cây Khế!',
+    effect: 'hearts'
+  },
+  {
+    bg: 'bg-chat', loc: '📍 Góc tâm sự — Sau giờ tan học',
+    actors: [{ id: 'hachi', name: 'Hà Chi', emo: 'happy' }, { id: 'chihavy', name: 'Chị Hà Vy', emo: 'surprised' }],
