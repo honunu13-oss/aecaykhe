@@ -98,7 +98,24 @@ g.connect(audioCtx.destination);
   noteStep++;
 }, 400); }
   let idx = 0, autoOn = true, timer = null;
-
+function getAvatar(id, emo) {
+  const colors = { duy:'#38bdf8', dung:'#facc15', vanan:'#4ade80', havy:'#f472b6', hachi:'#fb7185', chihavy:'#c084fc' };
+  const shirt = colors[id] || '#94a3b8';
+  const mouth = emo === 'happy' ? 'M42 66 Q50 75 58 66'
+    : emo === 'surprised' ? 'M46 65 A4 5 0 1 0 54 65 A4 5 0 1 0 46 65'
+    : emo === 'smirk' ? 'M43 68 Q52 70 59 64'
+    : 'M44 68 Q50 71 56 68';
+  const blush = emo === 'shy' ? '<ellipse cx="35" cy="60" rx="5" ry="3" fill="#fb7185" opacity=".7"/><ellipse cx="65" cy="60" rx="5" ry="3" fill="#fb7185" opacity=".7"/>' : '';
+  return `<svg width="104" height="156" viewBox="0 0 100 150">
+    <path d="M22 146 Q24 98 50 98 Q76 98 78 146 Z" fill="${shirt}"/>
+    <circle cx="50" cy="56" r="28" fill="#fde68a" stroke="#1e293b" stroke-width="2.5"/>
+    <path d="M22 50 Q26 20 52 20 Q78 22 78 52 Q66 36 50 38 Q34 38 22 50 Z" fill="#1e293b"/>
+    ${blush}
+    <circle cx="40" cy="54" r="3.2" fill="#0f172a"/>
+    <circle cx="60" cy="54" r="3.2" fill="#0f172a"/>
+    <path d="${mouth}" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+  </svg>`;
+}
 function showScene() {
   const s = script[idx];
   document.getElementById('stage').className = s.bg;
@@ -107,9 +124,8 @@ function showScene() {
   document.getElementById('speaker-name').style.color = s.color;
   document.getElementById('dialogue-text').textContent = s.text;
   document.getElementById('scene-progress').textContent = `Cảnh ${idx + 1} / ${script.length}`;
-
   document.getElementById('actors-layer').innerHTML = s.actors.map(a =>
-    `<div class="actor-box"><div class="actor-label">${a.name}</div></div>`
+    `<div class="actor-box">${getAvatar(a.id, a.emo)}<div class="actor-label">${a.name}</div></div>`
   ).join('');
 
   clearTimeout(timer);
