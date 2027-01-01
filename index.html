@@ -84,13 +84,49 @@ let audioCtx=null,musicOn=true,musicTimer=null,noteStep=0;
 const melody=[261.63,329.63,392,493.88,523.25,493.88,392,329.63,220,261.63,329.63,392,440,392,329.63,261.63];
 function startBGM(){
   if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;audioCtx=new AC();}
-  if(audioCtx.state'suspended')audioCtx.resume();
+  if(audioCtx.state==='suspended')audioCtx.resume();
   clearInterval(musicTimer);
   musicTimer=setInterval(function(){
     if(!musicOn||!audioCtx)return;
     const o=audioCtx.createOscillator(),g=audioCtx.createGain();
     o.type='sine';o.frequency.value=melody[noteStep%melody.length];
-    g.gain.setValueAtTime(0.08,audioCtx.currentTime);
+    g.gain.setValueAtTime(0.08,audioCtx.currentTime);o.connect(g);
+g.connect(audioCtx.destination);
+     g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+  o.start();
+  o.stop(audioCtx.currentTime + 0.36);
+  noteStep++;
+}, 400); }
+  let idx = 0, autoOn = true, timer = null;
+
+function showScene() {
+  const s = script[idx];
+  document.getElementById('stage').className = s.bg;
+  document.getElementById('location-tag').textContent = s.loc;
+  document.getElementById('speaker-name').textContent = s.speaker;
+  document.getElementById('speaker-name').style.color = s.color;
+  document.getElementById('dialogue-text').textContent = s.text;
+  document.getElementById('scene-progress').textContent = `Cảnh ${idx + 1} / ${script.length}`;
+
+  document.getElementById('actors-layer').innerHTML = s.actors.map(a =>
+    `<div class="actor-box"><div class="actor-label">${a.name}</div></div>`
+  ).join('');
+
+  clearTimeout(timer);
+  if (autoOn && idx < script.length - 1) {
+    timer = setTimeout(() => { idx++; showScene(); }, 3500);
+  }
+}
+
+document.getElementById('start-btn').onclick = () => {
+  document.getElementById('intro-screen').style.display = 'none';
+  idx = 0; showScene();
+  if (musicOn) startBGM();
+};
+
+document.getElementById('dialogue-container').onclick = () => {
+  if (idx < script.length - 1) { idx++; showScene(); }
+};
     </script>
 </body>
 </html>
